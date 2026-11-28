@@ -33,6 +33,7 @@ export default async function KitItemPage({ params }: PageProps<"/kit/[id]">) {
     isAdmin ? listUsers() : Promise.resolve([]),
   ]);
   const myCount = me?.activeCount ?? 0;
+  const now = new Date();
 
   return (
     <div className="container">
@@ -64,7 +65,7 @@ export default async function KitItemPage({ params }: PageProps<"/kit/[id]">) {
         <section className="card stack">
           <div className="card-header">
             <h2 className="card-title">Details</h2>
-            <AvailabilityBadge holder={item.holder} />
+            <AvailabilityBadge holder={item.holder} now={now} />
           </div>
           <dl className="field-list">
             {item.type === "device" ? (
@@ -160,7 +161,7 @@ export default async function KitItemPage({ params }: PageProps<"/kit/[id]">) {
                     <td className="num">{fmtDateTime(c.checkedOutAt)}</td>
                     <td className="num">{fmtDateTime(c.dueAt)}</td>
                     <td className="num">{fmtDateTime(c.returnedAt) || "not yet"}</td>
-                    <td><StatusBadge active={c.active} dueAt={c.dueAt} /></td>
+                    <td><StatusBadge active={c.active} dueAt={c.dueAt} now={now} /></td>
                     {isAdmin ? (
                       <td>
                         {c.active ? (

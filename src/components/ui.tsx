@@ -75,7 +75,7 @@ export function StatusBadge({ active, dueAt, now = new Date() }: { active: boole
   );
 }
 
-export function AvailabilityBadge({ holder }: { holder: { name: string; dueAt: Date } | null }) {
+export function AvailabilityBadge({ holder, now }: { holder: { name: string; dueAt: Date } | null; now: Date }) {
   if (!holder) {
     return (
       <span className="badge">
@@ -84,7 +84,7 @@ export function AvailabilityBadge({ holder }: { holder: { name: string; dueAt: D
       </span>
     );
   }
-  const overdue = holder.dueAt.getTime() < Date.now();
+  const overdue = holder.dueAt.getTime() < now.getTime();
   return (
     <span className="badge">
       <span className={`dot ${overdue ? "bad" : "warn"}`} />

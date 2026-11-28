@@ -23,6 +23,7 @@ export default async function KitPage({ searchParams }: PageProps<"/kit">) {
 
   const items = await listKit({ q, sort, availability, type });
   const isAdmin = user.role === "admin";
+  const now = new Date();
 
   return (
     <div className="container">
@@ -95,7 +96,7 @@ export default async function KitPage({ searchParams }: PageProps<"/kit">) {
                     <td className="num hide-sm">{k.region}</td>
                     <td className="num">{k.condition}/10</td>
                     <td className="num">{fmtDate(k.addedAt)}</td>
-                    <td><AvailabilityBadge holder={k.holder} /></td>
+                    <td><AvailabilityBadge holder={k.holder} now={now} /></td>
                   </tr>
                 ))}
               </tbody>
