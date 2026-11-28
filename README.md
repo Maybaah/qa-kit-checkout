@@ -2,6 +2,8 @@
 
 Check out test devices and test accounts to LQA testers. Who has the JP PS5 testkit, when it is due back, and who held it last week.
 
+**Page:** https://maybaah.com/qa-kit-checkout/
+
 - **Kit**: devkits, retail units, phones and shared test accounts (PSN, Xbox sandbox, Steam) in one catalog, with platform, region, system languages, condition and notes.
 - **Testers**: everyone who can hold kit, with contact details and how many items they have out.
 - **Checkouts**: every loan with checkout time, due time and actual return time.

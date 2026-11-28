@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <title>QA Kit Checkout: Lend Devkits and Test Accounts to LQA Testers | maybaah.com</title>
+  <meta name="description" content="Open source tool for LQA teams: check devkits, phones and shared test accounts out to testers, with a 3 item limit, 2 day loans and a full history. Next.js and MongoDB." />
+  <meta name="author" content="Artem Kovtoniuk" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  <link rel="canonical" href="https://maybaah.com/qa-kit-checkout/" />
+  <meta name="theme-color" content="#09090b" />
+
+  <meta property="og:site_name" content="maybaah.com" />
+  <meta property="og:title" content="QA Kit Checkout | maybaah.com" />
+  <meta property="og:description" content="Who has the JP PS5 testkit, when it is due back, and who held it last week." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://maybaah.com/qa-kit-checkout/" />
+  <meta property="og:image" content="https://maybaah.com/qa-kit-checkout/shots/kit.webp" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="QA Kit Checkout | maybaah.com" />
+  <meta name="twitter:description" content="Who has the JP PS5 testkit, when it is due back, and who held it last week." />
+  <meta name="twitter:image" content="https://maybaah.com/qa-kit-checkout/shots/kit.webp" />
+
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-glass-32.png" />
+  <link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon-glass-64.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="/assets/site.css" />
+  <link rel="stylesheet" href="/assets/glass.css" />
+  <script src="/assets/glass.js"></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareSourceCode",
+    "name": "QA Kit Checkout",
+    "url": "https://maybaah.com/qa-kit-checkout/",
+    "codeRepository": "https://github.com/Maybaah/qa-kit-checkout",
+    "programmingLanguage": ["TypeScript", "JavaScript"],
+    "runtimePlatform": "Node.js",
+    "license": "https://opensource.org/licenses/MIT",
+    "description": "Check devkits, phones and shared test accounts out to LQA testers, with a 3 item limit, 2 day loans and a full history. Next.js and MongoDB.",
+    "author": { "@type": "Person", "name": "Artem Kovtoniuk" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://maybaah.com/" },
+      { "@type": "ListItem", "position": 2, "name": "QA Kit Checkout", "item": "https://maybaah.com/qa-kit-checkout/" }
+    ]
+  }
+  </script>
+
+  <style>
+    .hero { padding-top: 56px; display: grid; gap: 16px; max-width: 720px; }
+    .hero .lead { font-size: 18px; }
+    .hero .toolbar { margin-top: 8px; }
+
+    .shot { padding: 6px; overflow: hidden; }
+    .shot img { width: 100%; height: auto; border-radius: calc(var(--radius-lg) - 6px); }
+    .hero-shot { margin-top: 40px; }
+
+    .block { margin-top: 72px; display: grid; gap: 20px; }
+    .block > header { display: grid; gap: 6px; max-width: 640px; }
+    .block > header p { color: var(--text-secondary); }
+
+    .trio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .trio .card { display: grid; gap: 8px; align-content: start; }
+    .trio .card p { font-size: 14px; color: var(--text-secondary); }
+    .trio .num {
+      font-family: var(--font-mono); font-size: 28px; font-weight: 500;
+      font-variant-numeric: tabular-nums; line-height: 1.1;
+    }
+
+    .gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .gallery figure { margin: 0; display: grid; gap: 10px; }
+    .gallery figcaption { font-size: 13px; color: var(--text-secondary); padding-inline: 6px; }
+
+    .rules td:first-child { font-weight: 500; white-space: nowrap; }
+    .rules code, .inline-code {
+      font-family: var(--font-mono); font-size: 12px; color: var(--text-secondary);
+    }
+
+    .code {
+      margin: 0;
+      padding: 16px 18px;
+      font-family: var(--font-mono); font-size: 13px; line-height: 1.7;
+      color: var(--text-primary);
+      background: var(--glass-well, var(--bg-elevated));
+      box-shadow: var(--glass-well-shadow, none);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      overflow-x: auto;
+      white-space: pre;
+    }
+    .code .c { color: var(--text-muted); }
+    .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+    .split .card { display: grid; gap: 12px; }
+    .split .card p { font-size: 14px; color: var(--text-secondary); }
+
+    .closing { margin-top: 32px; font-size: 13px; color: var(--text-secondary); line-height: 1.7; max-width: 720px; }
+
+    .rules-wrap { overflow: hidden; }
+    @media (max-width: 960px) {
+      .split { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 860px) {
+      .trio, .gallery { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .rules thead { display: none; }
+      .rules tr { display: grid; gap: 4px; padding: 12px 16px; border-bottom: 1px solid var(--border-subtle); }
+      .rules tr:last-child { border-bottom: 0; }
+      .rules td { display: block; padding: 0; border: 0; }
+      .rules td:first-child { white-space: normal; }
+    }
+  </style>
+</head>
+<body>
+<nav class="site-nav" aria-label="Main">
+  <div class="container">
+    <a class="wordmark" href="/">maybaah<span class="tld">.com</span></a>
+    <div class="nav-links">
+      <a href="/">← Home</a>
+      <a href="/arcade/">Arcade</a>
+    </div>
+  </div>
+</nav>
+
+<main class="container">
+  <section class="hero fade-up">
+    <p class="eyebrow">localization QA · open source</p>
+    <h1>QA Kit Checkout</h1>
+    <p class="lead">
+      Who has the JP PS5 testkit, when it is due back, and who held it last week.
+      Devkits, phones and shared test accounts, checked out to the people testing with them.
+    </p>
+    <div class="stack-strip">
+      <span>Next.js 16</span><span>MongoDB 8</span><span>transactions</span><span>MIT</span>
+    </div>
+    <div class="toolbar">
+      <a class="btn btn-primary" href="https://github.com/Maybaah/qa-kit-checkout">Source on GitHub</a>
+      <a class="btn btn-secondary" href="#run">Run it locally</a>
+    </div>
+  </section>
+
+  <div class="card shot hero-shot fade-up" style="--d:1;">
+    <img src="shots/kit.webp" width="1600" height="1000" alt="The kit list: devkits and test accounts with platform, region, condition and who has each one" />
+  </div>
+
+  <section class="block fade-up" style="--d:2;">
+    <header>
+      <h2>One place for every piece of test kit</h2>
+      <p>A spreadsheet tab called "who has what" stops working the day two people edit it at once. This replaces it.</p>
+    </header>
+    <div class="trio">
+      <article class="card">
+        <span class="num">3</span>
+        <h3>Items per tester</h3>
+        <p>Nobody sits on half the devkits. The fourth checkout is refused until one comes back.</p>
+      </article>
+      <article class="card">
+        <span class="num">2 d</span>
+        <h3>Per loan</h3>
+        <p>Every checkout gets a due time. Overdue items turn red on the list and in the totals.</p>
+      </article>
+      <article class="card">
+        <span class="num">1</span>
+        <h3>Holder at a time</h3>
+        <p>A shared PSN or Xbox sandbox account goes to one tester, so nobody overwrites someone else's save mid test.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="block fade-up" style="--d:3;">
+    <header>
+      <h2>Devices and accounts in one catalog</h2>
+      <p>A devkit carries a model, firmware and serial. A test account carries a service, a handle, an environment and a link to the vault entry, never the password.</p>
+    </header>
+    <div class="gallery">
+      <figure>
+        <div class="card shot"><img src="shots/item.webp" width="1600" height="1000" loading="lazy" alt="Item page for a PS5 devkit with specs, languages, notes and its holder" /></div>
+        <figcaption>Each item: specs, system languages, condition, notes and who holds it.</figcaption>
+      </figure>
+      <figure>
+        <div class="card shot"><img src="shots/checkouts.webp" width="1600" height="1000" loading="lazy" alt="Checkout list with totals, search, status filters and return buttons" /></div>
+        <figcaption>Every loan, searchable by tester, item, tag or day, with returns one click away.</figcaption>
+      </figure>
+      <figure>
+        <div class="card shot"><img src="shots/lend.webp" width="1600" height="1000" loading="lazy" alt="Lend form confirming a Steam Deck was lent to a tester" /></div>
+        <figcaption>Lend by tag and name. Testers can also check items out to themselves.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="block fade-up" style="--d:4;">
+    <header>
+      <h2>The database says no, not the page</h2>
+      <p>Every rule holds even when two leads click at the same moment. Three simultaneous checkouts of one devkit end with exactly one loan.</p>
+    </header>
+    <div class="card flush rules-wrap">
+      <table class="board-table rules">
+        <thead><tr><th>Rule</th><th>How</th></tr></thead>
+        <tbody>
+          <tr><td>3 items per tester</td><td><code>activeCount: { $lt: 3 }</code> in a conditional update inside a transaction</td></tr>
+          <tr><td>One holder per item</td><td><code>holder: null</code> as the update filter, plus a partial unique index on active loans</td></tr>
+          <tr><td>Unique item names</td><td>unique index with a case-insensitive collation</td></tr>
+          <tr><td>No deleting kit that is out</td><td><code>deleteOne({ _id, holder: null })</code></td></tr>
+          <tr><td>No deleting a tester holding kit</td><td><code>deleteOne({ _id, activeCount: 0 })</code></td></tr>
+          <tr><td>Returns by a lead only</td><td>server actions check the role, the page only hides the button</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="block fade-up" style="--d:5;" id="run">
+    <header>
+      <h2>Run it</h2>
+      <p>Node 20 or newer. Docker is optional: the local script downloads MongoDB once and runs it as a one node replica set on port 27018.</p>
+    </header>
+    <div class="split">
+      <div class="card">
+        <h3>Start</h3>
+<pre class="code">git clone https://github.com/Maybaah/qa-kit-checkout
+cd qa-kit-checkout
+npm install
+cp .env.example .env.local
+
+npm run db:local    <span class="c"># or: docker compose up -d</span>
+npm run seed
+npm run dev</pre>
+        <p>Then open <span class="inline-code">localhost:3000</span> and sign in as <span class="inline-code">admin@qakit.test</span> with <span class="inline-code">checkout-admin</span>.</p>
+      </div>
+      <div class="card">
+        <h3>One loan, one document</h3>
+<pre class="code">{
+  kit:    { tag: "DEV-001", name: "PS5 Devkit EU 1" },
+  tester: { firstName: "Anna", lastName: "Kowalska" },
+  active: true,
+  checkedOutAt: ISODate("2026-11-28T13:39"),
+  dueAt:        ISODate("2026-11-30T13:39"),
+  returnedAt:   null
+}</pre>
+        <p>The loan keeps a copy of the item and the tester, so history reads without joins and survives either one being deleted.</p>
+      </div>
+    </div>
+  </section>
+
+  <p class="closing">
+    Built for localization QA teams that pass consoles, phones and region locked store
+    accounts around an office. Admins manage the kit and the people; testers browse,
+    check items out to themselves and see their own loans. MIT licensed, so take it,
+    rename the platforms and run it for your own lab.
+  </p>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <span>© 2026 Artem Kovtoniuk</span>
+    <div class="links">
+      <a href="/">home</a>
+      <a href="/arcade/">arcade</a>
+      <a href="https://github.com/Maybaah/qa-kit-checkout">source</a>
+    </div>
+  </div>
+</footer>
+<script src="/assets/arcade.js"></script>
+</body>
+</html>
