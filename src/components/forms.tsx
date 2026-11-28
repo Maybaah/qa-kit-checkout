@@ -70,7 +70,7 @@ export function ConfirmButton({
   confirm?: string;
   children: ReactNode;
   variant?: "primary" | "secondary" | "danger" | "ghost";
-  size?: "sm";
+  size?: "sm" | "md";
   pendingLabel?: string;
 }) {
   const [state, formAction] = useActionState(action, null);
@@ -82,7 +82,7 @@ export function ConfirmButton({
       }}
       className="inline-form"
     >
-      <SubmitButton variant={variant} size={size} pendingLabel={pendingLabel}>
+      <SubmitButton variant={variant} size={size === "sm" ? "sm" : undefined} pendingLabel={pendingLabel}>
         {children}
       </SubmitButton>
       {state?.error ? <span className="inline-error" role="alert">{state.error}</span> : null}

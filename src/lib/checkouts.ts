@@ -116,6 +116,7 @@ export type CheckoutQuery = {
   status?: CheckoutStatus;
   sort?: CheckoutSort;
   testerId?: ObjectId;
+  kitId?: ObjectId;
 };
 
 export async function listCheckouts(query: CheckoutQuery) {
@@ -124,6 +125,7 @@ export async function listCheckouts(query: CheckoutQuery) {
   const and: Filter<Checkout>[] = [];
 
   if (query.testerId) and.push({ "tester._id": query.testerId });
+  if (query.kitId) and.push({ "kit._id": query.kitId });
 
   const q = query.q?.trim();
   if (q) {

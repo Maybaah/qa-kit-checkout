@@ -401,3 +401,6 @@ legend { font-size: 13px; color: var(--text-primary); font-weight: 500; padding:
   .card { padding: 18px; }
   .hide-sm { display: none; }
 }
+
+.inline-form { display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.inline-error { font-size: 12px; color: var(--danger); }
