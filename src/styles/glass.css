@@ -1,0 +1,385 @@
+/* Liquid glass: a second skin over site.css, switched on by html.glass.
+   Surfaces turn translucent over a lit backdrop, and assets/glass.js hands
+   them to rt-liquid-glass, which bends what is behind each one through an SVG
+   displacement map. Where a browser cannot run an SVG filter inside
+   backdrop-filter, --rt-liquid-final-filter stays unset and the same surfaces
+   fall back to a plain blur. */
+
+html.glass {
+  color-scheme: dark;
+
+  --bg-base: #05060a;
+  --bg-surface: rgba(255, 255, 255, 0.05);
+  --bg-elevated: rgba(255, 255, 255, 0.09);
+  --bg-overlay: rgba(255, 255, 255, 0.14);
+  --border: rgba(255, 255, 255, 0.12);
+  --border-subtle: rgba(255, 255, 255, 0.07);
+  --border-focus: rgba(255, 255, 255, 0.24);
+  --text-primary: #f7f8fa;
+  --text-secondary: #b4b7c2;
+  --text-muted: #8f93a0;
+  --accent: #f4f5f7;
+  --accent-hover: #ffffff;
+  --accent-ink: #0a0b10;
+  --nav-bg: rgba(255, 255, 255, 0.06);
+
+  --radius-sm: 10px;
+  --radius-md: 12px;
+  --radius: 14px;
+  --radius-lg: 22px;
+
+  /* The glass is lit in --tint, which a theme colours; the silk behind it
+     takes --silk, read by glass-bg.js, and --silk-light turns it to ink on
+     paper. Everything below is written in these, never in a bare white. */
+  --tint: 255, 255, 255;
+  --silk: 1 1 1;
+  --silk-light: 0;
+  --glass-fill: linear-gradient(180deg, rgba(var(--tint), 0.12), rgba(var(--tint), 0.04));
+  --glass-fill-hover: linear-gradient(180deg, rgba(var(--tint), 0.17), rgba(var(--tint), 0.06));
+  --glass-edge: rgba(var(--tint), 0.10);
+  --glass-edge-hover: rgba(var(--tint), 0.16);
+  --glass-wash: rgba(var(--tint), 0.08);
+  --glass-line: rgba(var(--tint), 0.07);
+  --glass-well: rgba(0, 0, 0, 0.25);
+  --glass-well-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.4);
+  --glass-popover: rgba(14, 15, 21, 0.92);
+  --glass-board: linear-gradient(180deg, rgba(20, 20, 24, 0.55), rgba(8, 8, 10, 0.6));
+  --glass-glow: rgba(var(--tint), 0.35);
+  --glass-shadow:
+    inset 0 1px 0 rgba(var(--tint), 0.28),
+    inset 0 -1px 0 rgba(var(--tint), 0.06),
+    inset 0 0 24px rgba(var(--tint), 0.03),
+    0 12px 32px -12px rgba(0, 0, 0, 0.65);
+
+  background: var(--bg-base);
+}
+
+html.glass body { background: transparent; }
+
+/* The backdrop is a shader on a fixed canvas, drawn by assets/glass-bg.js in
+   black and white. Until it runs, or where WebGL is missing, a still grey
+   light and a faint grid stand in: the grid is what keeps the refraction
+   legible, since a smooth gradient bent through a lens still looks smooth. */
+html.glass .glass-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+html.glass:not(.glass-live) body::before,
+html.glass:not(.glass-live) body::after {
+  content: "";
+  position: fixed;
+  pointer-events: none;
+}
+html.glass:not(.glass-live) body::before {
+  inset: 0;
+  z-index: -2;
+  background:
+    radial-gradient(50% 45% at 22% 18%, rgba(255, 255, 255, 0.10), transparent 70%),
+    radial-gradient(45% 40% at 80% 78%, rgba(255, 255, 255, 0.07), transparent 70%);
+}
+html.glass:not(.glass-live) body::after {
+  inset: 0;
+  z-index: -1;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+  background-size: 44px 44px;
+  -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, #000 30%, transparent 90%);
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, #000 30%, transparent 90%);
+}
+
+/* ── the surface ── */
+html.glass .site-nav,
+html.glass .card,
+html.glass .project,
+html.glass .game-card,
+html.glass .score-box,
+html.glass .statusline.solo,
+html.glass #board,
+html.glass .overlay-panel,
+html.glass .btn-secondary,
+html.glass .pill[aria-pressed="true"],
+html.glass .nav-links .coin-chip {
+  position: relative;
+  background: var(--glass-fill);
+  border: 1px solid var(--glass-edge);
+  box-shadow: var(--glass-shadow);
+  -webkit-backdrop-filter: var(--rt-liquid-final-filter, blur(4px)) blur(var(--glass-blur, 10px)) saturate(170%) brightness(1.06);
+  backdrop-filter: var(--rt-liquid-final-filter, blur(4px)) blur(var(--glass-blur, 10px)) saturate(170%) brightness(1.06);
+  transition:
+    background 220ms var(--ease), border-color 220ms var(--ease),
+    box-shadow 220ms var(--ease), transform 220ms var(--ease);
+}
+
+/* The rim: light catches the top left edge and, faintly, the bottom right,
+   the way it does on a pane of real glass. */
+html.glass .site-nav::before,
+html.glass .card::before,
+html.glass .project::before,
+html.glass .game-card::before,
+html.glass .score-box::before,
+html.glass #board::before,
+html.glass .overlay-panel::before,
+html.glass .btn-secondary::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg,
+    rgba(var(--tint), 0.75) 0%,
+    rgba(var(--tint), 0.16) 28%,
+    rgba(var(--tint), 0) 55%,
+    rgba(var(--tint), 0.08) 80%,
+    rgba(var(--tint), 0.30) 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  pointer-events: none;
+}
+
+html.glass .card:hover,
+html.glass .project:hover,
+html.glass .game-card:hover,
+html.glass .btn-secondary:hover {
+  background: var(--glass-fill-hover);
+  border-color: var(--glass-edge-hover);
+}
+html.glass .project:hover,
+html.glass .game-card:hover { transform: translateY(-2px); }
+html.glass .card { --glass-blur: 14px; }
+
+/* ── nav: a floating pill ── */
+html.glass .site-nav {
+  top: 12px;
+  width: min(calc(100% - 24px), calc(var(--container) - 8px));
+  margin: 12px auto 0;
+  border-radius: 999px;
+  --glass-blur: 8px;
+}
+html.glass .site-nav .container { height: 52px; padding-inline: 22px 8px; }
+html.glass .nav-links a { border-radius: 999px; }
+html.glass .nav-links a:hover { background: var(--glass-wash); }
+html.glass .nav-links a[aria-current="page"] {
+  background: var(--glass-wash);
+  box-shadow: inset 0 1px 0 rgba(var(--tint), 0.18);
+}
+html.glass .nav-links .coin-chip { border-radius: 999px; }
+
+/* ── controls ── */
+html.glass .btn { border-radius: 999px; }
+html.glass .btn:active:not(:disabled) { transform: scale(0.97); }
+html.glass .btn-primary {
+  background: linear-gradient(180deg, var(--accent-hover), var(--accent));
+  color: var(--accent-ink);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.6),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.12),
+    0 8px 24px -8px var(--glass-glow);
+}
+html.glass .btn-primary:hover { background: var(--accent-hover); }
+html.glass .btn-ghost:hover { background: var(--glass-wash); }
+html.glass .pill { border-radius: 999px; }
+html.glass .badge { border-radius: 999px; background: var(--glass-wash); }
+
+html.glass .input,
+html.glass .submit-run input,
+html.glass .lobby input {
+  border-radius: 999px;
+  background: var(--glass-well);
+  box-shadow: var(--glass-well-shadow);
+}
+
+/* ── home ── */
+html.glass .project { padding: 6px; border-radius: 24px; }
+html.glass .project-shot {
+  border-radius: 18px;
+  border-bottom: 0;
+  filter: saturate(0.95);
+}
+html.glass .project-body { padding: 14px 16px 16px; }
+
+html.glass .card.flush { overflow: hidden; }
+html.glass .row-list { border-top-color: var(--glass-line); }
+html.glass a.row:hover { background: var(--glass-wash); }
+html.glass .stack-strip span { border-radius: 999px; background: var(--glass-wash); }
+
+/* ── arcade ── */
+html.glass .game-card { border-radius: 26px; padding: 6px; }
+html.glass .game-card .screen {
+  border-radius: 20px;
+  background: rgba(4, 5, 9, 0.72);
+  border-color: rgba(255, 255, 255, 0.06);
+  box-shadow: inset 0 1px 6px rgba(0, 0, 0, 0.5);
+}
+html.glass .game-card.soon { background: rgba(var(--tint), 0.02); }
+/* Every glass card is its own stacking context, so the stats panel would sit
+   under the card in the next row without this lift. */
+html.glass .game-card:has(.hovercard:hover),
+html.glass .game-card:focus-within { z-index: 3; }
+html.glass .hovercard-panel {
+  background: var(--glass-popover);
+  border-radius: 16px;
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  backdrop-filter: blur(20px) saturate(160%);
+}
+
+/* ── cabinets ── */
+html.glass .score-box { border-radius: 16px; }
+html.glass #board { --glass-blur: 12px; background: var(--glass-board); }
+html.glass #overlay {
+  background: rgba(5, 6, 10, 0.38);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+}
+html.glass .overlay-panel { background: rgba(20, 21, 28, 0.55); border-radius: 22px; }
+html.glass .board-table tr:hover td { background: var(--glass-wash); }
+
+html.glass .site-footer { border-top-color: var(--glass-line); }
+
+/* ── the cursor ──
+   A glass arrow, as a real cursor image rather than an element chasing the
+   pointer, so it moves with the hand and never a frame behind. A cursor cannot
+   blur what is under it, so the glass is in the drawing: a translucent fill, a
+   lit rim and a shadow. Touch screens have no cursor to draw.
+
+   html.glass sits in :where() so these rules weigh nothing: a cabinet that
+   asks for a crosshair, none or copy keeps it. A cabinet that asks for plain
+   pointer or default is turned into the glass pair by glass.js. */
+@media (hover: hover) and (pointer: fine) {
+  :where(html.glass),
+  :where(html.glass) * {
+    cursor: url("/assets/cursor/arrow.svg") 1 1, auto;
+    cursor: -webkit-image-set(url("/assets/cursor/arrow.svg") 1x, url("/assets/cursor/arrow@2x.svg") 2x) 1 1, auto;
+  }
+  :where(html.glass) :is(a, button, [role=button], select, label, summary, .game-card, .project, .pill),
+  :where(html.glass) :is(a, button, [role=button], select, label, summary, .game-card, .project, .pill) * {
+    cursor: url("/assets/cursor/arrow-hot.svg") 1 1, pointer;
+    cursor: -webkit-image-set(url("/assets/cursor/arrow-hot.svg") 1x, url("/assets/cursor/arrow-hot@2x.svg") 2x) 1 1, pointer;
+  }
+  :where(html.glass) :is(input:not([type=button]):not([type=submit]):not([type=checkbox]):not([type=radio]), textarea, [contenteditable=""], [contenteditable="true"]) {
+    cursor: text;
+  }
+}
+
+/* ── the wordmark: the name alone, set in the sans ── */
+html.glass .wordmark {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+html.glass .wordmark .tld { display: none; }
+
+/* ── themes ──
+   A theme bought in /shop/ colours the glass rather than replacing it: the
+   accent and the light in the panes take its hue, and so does the silk. The
+   flat palettes in site.css stay for the cards in the shop, which carry their
+   own data-theme and so read those. */
+html.glass[data-theme="ember"] {
+  --bg-base: #0c0907;
+  --text-secondary: #c4b3a4;
+  --text-muted: #9a8878;
+  --border-focus: rgba(255, 200, 150, 0.30);
+  --accent: #f0a24a;
+  --accent-hover: #ffbe72;
+  --accent-ink: #1a1005;
+  --tint: 255, 214, 172;
+  --silk: 1 0.74 0.46;
+  --glass-glow: rgba(240, 162, 74, 0.45);
+}
+html.glass[data-theme="forest"] {
+  --bg-base: #050b07;
+  --text-secondary: #a6c2b0;
+  --text-muted: #7f9a89;
+  --border-focus: rgba(150, 255, 200, 0.28);
+  --accent: #6ee7a8;
+  --accent-hover: #93f5c2;
+  --accent-ink: #04150c;
+  --tint: 196, 255, 222;
+  --silk: 0.56 1 0.76;
+  --glass-glow: rgba(110, 231, 168, 0.42);
+}
+html.glass[data-theme="ultraviolet"] {
+  --bg-base: #08060f;
+  --text-secondary: #bbb2d4;
+  --text-muted: #948aae;
+  --border-focus: rgba(200, 170, 255, 0.30);
+  --accent: #c4a2ff;
+  --accent-hover: #dcc6ff;
+  --accent-ink: #10061f;
+  --tint: 224, 206, 255;
+  --silk: 0.8 0.66 1;
+  --glass-glow: rgba(196, 162, 255, 0.45);
+}
+html.glass[data-theme="neon"] {
+  --bg-base: #030810;
+  --text-secondary: #a5c2d4;
+  --text-muted: #7f9cb0;
+  --border-focus: rgba(94, 242, 224, 0.30);
+  --accent: #5ef2e0;
+  --accent-hover: #8dfff1;
+  --accent-ink: #02141a;
+  --tint: 182, 246, 255;
+  --silk: 0.42 0.95 1;
+  --glass-glow: rgba(94, 242, 224, 0.42);
+}
+
+/* Paper turns everything over: frosted white panes on a pale page, and the
+   silk drawn in ink. The boards follow the page, as they do on flat Paper. */
+html.glass[data-theme="paper"] {
+  color-scheme: light;
+  --bg-base: #eeece7;
+  --bg-surface: rgba(255, 255, 255, 0.55);
+  --bg-elevated: rgba(0, 0, 0, 0.05);
+  --bg-overlay: rgba(0, 0, 0, 0.09);
+  --border: rgba(0, 0, 0, 0.12);
+  --border-subtle: rgba(0, 0, 0, 0.07);
+  --border-focus: rgba(0, 0, 0, 0.24);
+  --text-primary: #17150f;
+  --text-secondary: #4f4a42;
+  --text-muted: #6a6559;
+  --accent: #1c1a15;
+  --accent-hover: #3a372f;
+  --accent-ink: #f8f7f4;
+  --danger: #b91c1c;
+  --success: #15803d;
+  --warning: #b45309;
+  --nav-bg: rgba(255, 255, 255, 0.6);
+  --tint: 255, 255, 255;
+  --silk: 1 1 1;
+  --silk-light: 1;
+  --glass-fill: linear-gradient(180deg, rgba(255, 255, 255, 0.78), rgba(255, 255, 255, 0.46));
+  --glass-fill-hover: linear-gradient(180deg, rgba(255, 255, 255, 0.92), rgba(255, 255, 255, 0.6));
+  --glass-edge: rgba(0, 0, 0, 0.08);
+  --glass-edge-hover: rgba(0, 0, 0, 0.14);
+  --glass-wash: rgba(0, 0, 0, 0.05);
+  --glass-line: rgba(0, 0, 0, 0.08);
+  --glass-well: rgba(255, 255, 255, 0.7);
+  --glass-well-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.12);
+  --glass-popover: rgba(255, 255, 255, 0.94);
+  --glass-board: linear-gradient(180deg, rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0.45));
+  --glass-glow: rgba(0, 0, 0, 0.25);
+  --glass-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.04),
+    0 12px 32px -14px rgba(60, 50, 30, 0.28);
+}
+html.glass[data-theme="paper"] .btn-primary {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 8px 20px -10px var(--glass-glow);
+}
+
+/* ── the nav on a phone ──
+   The links scroll inside the pill rather than pushing the page sideways, and
+   a hard cut at the rounded edge read as a broken word. glass.js marks which
+   ends still have links past them, and that end fades out. */
+html.glass .nav-links[data-more] {
+  -webkit-mask-image: linear-gradient(90deg, var(--fade-l, #000) 0, #000 28px, #000 calc(100% - 28px), var(--fade-r, #000) 100%);
+  mask-image: linear-gradient(90deg, var(--fade-l, #000) 0, #000 28px, #000 calc(100% - 28px), var(--fade-r, #000) 100%);
+}
+html.glass .nav-links[data-more~="left"] { --fade-l: transparent; }
+html.glass .nav-links[data-more~="right"] { --fade-r: transparent; }

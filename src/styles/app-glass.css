@@ -1,0 +1,40 @@
+html.glass .wordmark .tld { display: inline; font-family: var(--font-mono); font-size: 13px; font-weight: 400; letter-spacing: 0; }
+
+html.glass .nav-links button { border-radius: 999px; }
+html.glass .nav-links button:hover { background: var(--glass-wash); }
+html.glass .nav-links .who { border-radius: 999px; background: var(--glass-wash); border-color: var(--glass-edge); }
+
+html.glass .select,
+html.glass .textarea {
+  background: var(--glass-well);
+  box-shadow: var(--glass-well-shadow);
+}
+html.glass .select { border-radius: 999px; padding-inline: 14px; }
+html.glass .select option { background: #14151b; color: var(--text-primary); }
+html.glass .textarea { border-radius: var(--radius-md); }
+html.glass .input { padding-inline: 14px; }
+html.glass input[type="date"].input { color-scheme: dark; }
+
+html.glass .sub-pills { background: var(--glass-well); box-shadow: var(--glass-well-shadow); border-radius: 999px; }
+
+html.glass .stat {
+  position: relative;
+  background: var(--glass-fill);
+  border: 1px solid var(--glass-edge);
+  border-radius: 16px;
+  box-shadow: var(--glass-shadow);
+  -webkit-backdrop-filter: blur(10px) saturate(170%) brightness(1.06);
+  backdrop-filter: blur(10px) saturate(170%) brightness(1.06);
+}
+
+html.glass .alert { border-radius: var(--radius); background: var(--glass-wash); }
+html.glass .plate { border-color: var(--glass-edge); background: var(--glass-wash); border-radius: 999px; padding: 0 8px; }
+html.glass .empty { border-color: var(--glass-edge); border-radius: var(--radius-lg); background: rgba(var(--tint), 0.02); }
+
+html.glass .board-table th { border-bottom-color: var(--glass-line); }
+html.glass .board-table td { border-bottom-color: var(--glass-line); }
+html.glass .board-table tbody tr:hover td { background: var(--glass-wash); }
+html.glass .field { border-bottom-color: var(--glass-line); }
+
+html.glass .page-head { margin-top: 48px; }
+html.glass .auth-wrap { margin-top: 64px; }
