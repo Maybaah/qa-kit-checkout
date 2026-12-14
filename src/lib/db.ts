@@ -1,4 +1,5 @@
 import { MongoClient, type Db, type Collection } from "mongodb";
+import { validators } from "./schema";
 import type { Checkout, Counter, Kit, User } from "./types";
 
 const uri = process.env.MONGODB_URI ?? "mongodb://127.0.0.1:27018/?replicaSet=rs0";
@@ -34,7 +35,17 @@ export async function collections() {
 
 const caseInsensitive = { locale: "en", strength: 2 } as const;
 
+export async function ensureValidators(db: Db) {
+  const existing = new Set((await db.listCollections({}, { nameOnly: true }).toArray()).map((c) => c.name));
+  for (const [name, validator] of Object.entries(validators)) {
+    const options = { validator, validationLevel: "strict", validationAction: "error" } as const;
+    if (existing.has(name)) await db.command({ collMod: name, ...options });
+    else await db.createCollection(name, options);
+  }
+}
+
 export async function ensureIndexes(db: Db) {
+  await ensureValidators(db);
   const kit: Collection<Kit> = db.collection("kit");
   const users: Collection<User> = db.collection("users");
   const checkouts: Collection<Checkout> = db.collection("checkouts");
